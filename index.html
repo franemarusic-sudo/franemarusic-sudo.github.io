@@ -152,21 +152,21 @@
       font-size: clamp(1rem, 1.8vw, 1.3rem);
       font-weight: 300;
       font-style: normal;
-      color: var(--grey);
+      color: var(--ink);
       line-height: 1.75;
     }
 
     /* ── About ── */
     .about {
       display: grid;
-      grid-template-columns: 58% 42%;
+      grid-template-columns: 55% 45%;
       background: var(--ink);
-      height: clamp(400px, 42vw, 560px);
     }
 
     .about__image {
       padding: 3.5rem 2.5rem 3.5rem 4rem;
       overflow: hidden;
+      aspect-ratio: 4/3;
     }
     .about__image img {
       width: 100%; height: 100%;
@@ -175,11 +175,11 @@
     }
 
     .about__text {
-      padding: 4.5rem 4rem;
+      padding: 3.5rem 3rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 1.5rem;
+      gap: 1.2rem;
     }
 
     .about__title {
@@ -382,8 +382,8 @@
       .collage { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px 200px; }
       .collage__item--tall { grid-row: span 1; }
       .statement { padding: 3rem 1.5rem; }
-      .about { grid-template-columns: 1fr; height: auto; }
-      .about__image { padding: 2.5rem 1.5rem 0; height: 280px; }
+      .about { grid-template-columns: 1fr; }
+      .about__image { padding: 2rem 1.5rem 0; aspect-ratio: 16/9; height: auto; }
       .about__text { padding: 2rem 1.5rem 2.5rem; }
       .strip__track img { flex: 0 0 100%; }
       .dinner { padding: 2.5rem 1.5rem; }

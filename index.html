@@ -161,12 +161,12 @@
       display: grid;
       grid-template-columns: 55% 45%;
       background: var(--ink);
+      min-height: 440px;
     }
 
     .about__image {
-      padding: 3.5rem 2.5rem 3.5rem 4rem;
+      padding: 3rem 2rem 3rem 3.5rem;
       overflow: hidden;
-      aspect-ratio: 4/3;
     }
     .about__image img {
       width: 100%; height: 100%;
@@ -175,11 +175,11 @@
     }
 
     .about__text {
-      padding: 3.5rem 3rem;
+      padding: 3rem 2.5rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 1.2rem;
+      gap: 1rem;
     }
 
     .about__title {
@@ -382,9 +382,9 @@
       .collage { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px 200px; }
       .collage__item--tall { grid-row: span 1; }
       .statement { padding: 3rem 1.5rem; }
-      .about { grid-template-columns: 1fr; }
-      .about__image { padding: 2rem 1.5rem 0; aspect-ratio: 16/9; height: auto; }
-      .about__text { padding: 2rem 1.5rem 2.5rem; }
+      .about { grid-template-columns: 1fr; height: auto; overflow: visible; }
+      .about__image { padding: 2rem 1.5rem 0; height: 260px; overflow: hidden; }
+      .about__text { padding: 2rem 1.5rem 2.5rem; overflow: visible; }
       .strip__track img { flex: 0 0 100%; }
       .dinner { padding: 2.5rem 1.5rem; }
       .events__inner { flex-direction: column; gap: 2rem; }

@@ -57,7 +57,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.5rem 3rem;
+      padding: 0.85rem 3rem;
       position: sticky;
       top: 0;
       background: var(--bg);
@@ -66,11 +66,16 @@
     }
 
     .nav__logo {
-      font-family: var(--cardo);
-      font-size: 1.3rem;
-      font-weight: 400;
-      color: var(--ink);
-      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .nav__logo img {
+      display: block;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
     }
 
     .nav__links {
@@ -390,7 +395,7 @@
 <body>
 
   <nav class="nav">
-    <a href="#" class="nav__logo">Yalenoteca</a>
+    <a href="#" class="nav__logo"><img src="images/LOGO/FINALL.png" alt="Yalenoteca"></a>
     <ul class="nav__links">
       <li><a href="#about">About</a></li>
       <li><a href="gallery.html">Gallery</a></li>
@@ -443,9 +448,6 @@
   </div>
 
   <!-- Quote -->
-  <div class="quote">
-    <p>The best moments in life happen at the dinner table.</p>
-  </div>
 
   <!-- Events -->
   <main>

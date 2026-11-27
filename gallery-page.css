@@ -33,7 +33,7 @@ ul { list-style: none; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem 3rem;
+  padding: 0.85rem 3rem;
   position: sticky;
   top: 0;
   background: var(--bg);
@@ -42,11 +42,16 @@ ul { list-style: none; }
 }
 
 .nav__logo {
-  font-family: var(--cardo);
-  font-size: 1.3rem;
-  font-weight: 400;
-  color: var(--ink);
-  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.nav__logo img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .nav__links {

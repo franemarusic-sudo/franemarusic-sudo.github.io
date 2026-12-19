@@ -463,6 +463,15 @@
     .nav__links a, .join__form button, .splash__tag { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; }
     @media (max-width: 768px) { .nav__links a { font-size: 0.68rem; letter-spacing: 0.14em; } }
     @media (max-width: 768px) { .nav .nav__links { width: 100%; gap: 0; justify-content: space-between; } .nav .nav__links a { font-size: 0.66rem; letter-spacing: 0.12em; white-space: nowrap; } }
+    @media (max-width: 768px) {
+      .cb-photo--hero { height: auto; min-height: 0; }
+      .cb-photo--hero > img { display: block; height: auto; }
+      .cb-logos { gap: 2rem; }
+      .cb-logos img { height: 70px; }
+      .cb-logos img[alt="YSIG logo"] { height: 44px; max-width: 45vw; }
+    }
+    .splash__inner { opacity: 0; transition: opacity 0.5s ease; }
+    .splash--ready .splash__inner { opacity: 1; }
   </style>
 </head>
 <body>
@@ -545,6 +554,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

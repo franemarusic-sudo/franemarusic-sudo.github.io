@@ -22,8 +22,19 @@ function flyWordToNav() {
 }
 
 if (splash && splashWord && navLogo) {
-  const minShow = new Promise(r => setTimeout(r, 1400));
-  Promise.all([document.fonts.ready, minShow]).then(flyWordToNav);
+  // keep the name hidden until its real font has arrived, so it never swaps on screen
+  const fontsIn = Promise.race([
+    Promise.all([
+      document.fonts.load("300 40px Newsreader"),
+      document.fonts.load("600 12px Montserrat"),
+      splashWord.querySelector('img').decode()
+    ]).catch(() => {}),
+    new Promise(r => setTimeout(r, 2500))
+  ]);
+  fontsIn.then(() => {
+    splash.classList.add('splash--ready');
+    setTimeout(flyWordToNav, 1400);
+  });
 } else if (splash) {
   splash.classList.add('splash--hidden');
 }

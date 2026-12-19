@@ -2,10 +2,31 @@
 
 // ── Splash (shows on every page load) ─────────────────────────
 const splash = document.getElementById('splash');
+const splashWord = document.getElementById('splashWord');
+const navLogo = document.getElementById('navLogo');
 
-setTimeout(() => {
+function finishSplash() {
+  navLogo.classList.remove('nav__logo--pending');
   splash.classList.add('splash--hidden');
-}, 2000);
+}
+
+function flyWordToNav() {
+  const from = splashWord.getBoundingClientRect();
+  const to = navLogo.getBoundingClientRect();
+  const scale = to.width / from.width;
+  splash.classList.add('splash--moving');
+  splashWord.style.transition = 'transform 0.9s cubic-bezier(0.65, 0, 0.35, 1)';
+  splashWord.style.transform =
+    `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${scale})`;
+  setTimeout(finishSplash, 950);
+}
+
+if (splash && splashWord && navLogo) {
+  const minShow = new Promise(r => setTimeout(r, 1400));
+  Promise.all([document.fonts.ready, minShow]).then(flyWordToNav);
+} else if (splash) {
+  splash.classList.add('splash--hidden');
+}
 
 // ── Photo strip ────────────────────────────────────────────────
 function initStrip() {

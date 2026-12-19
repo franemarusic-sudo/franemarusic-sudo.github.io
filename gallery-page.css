@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&family=Montserrat:wght@600&display=swap');
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -30,10 +32,10 @@ ul { list-style: none; }
 
 /* Nav */
 .nav {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 0.85rem 3rem;
+  padding: 1rem 3rem;
   position: sticky;
   top: 0;
   background: var(--bg);
@@ -42,20 +44,27 @@ ul { list-style: none; }
 }
 
 .nav__logo {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
+  justify-self: start;
+  font-family: var(--cardo);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  white-space: nowrap;
 }
-.nav__logo img {
-  display: block;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  object-fit: cover;
+
+.wm-y {
+  display: inline-block;
+  width: auto;
+  height: 1.15em;
+  vertical-align: -0.194em;
+  margin: 0 0.03em -0.41em 0;
 }
 
 .nav__links {
   display: flex;
+  justify-self: center;
   gap: 2.5rem;
 }
 
@@ -215,22 +224,22 @@ ul { list-style: none; }
 /* Responsive */
 @media (max-width: 768px) {
   .nav {
-    padding: 1rem 1.2rem;
+    grid-template-columns: 1fr;
+    row-gap: 0.7rem;
+    padding: 0.9rem 1.2rem;
   }
 
   .nav__logo {
-    flex-shrink: 0;
-    font-size: 1.1rem;
+    font-size: 1.4rem;
   }
 
   .nav__links {
-    flex: 1;
-    margin-left: 1rem;
-    justify-content: space-evenly;
+    justify-self: stretch;
+    justify-content: space-between;
   }
 
   .nav__links a {
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     letter-spacing: 0.01em;
     white-space: nowrap;
   }
@@ -247,3 +256,12 @@ ul { list-style: none; }
     grid-template-columns: 1fr;
   }
 }
+
+/* Site type and colours */
+:root { --bg: #fffdf6; --ink: #001a3d; --font: 'Newsreader', serif; --serif: 'Newsreader', serif; --cardo: 'Newsreader', serif; }
+body, body p, body h1, body h2, body h3, body span, body li, body a, .gallery-quote p, .gallery-footer p { font-family: 'Newsreader', serif; font-weight: 300; }
+.gallery-quote p { font-size: 1.5rem; }
+.nav__logo { font-size: 1.7rem; }
+body .nav__links a { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; }
+@media (max-width: 768px) { body .nav__links a { font-size: 0.68rem; letter-spacing: 0.14em; } }
+@media (max-width: 768px) { .nav .nav__links { width: 100%; gap: 0; justify-content: space-between; } .nav .nav__links a { font-size: 0.66rem; letter-spacing: 0.12em; white-space: nowrap; } }

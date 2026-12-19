@@ -14,7 +14,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -43,21 +43,43 @@
     /* ── Splash ── */
     .splash {
       position: fixed; inset: 0;
-      background: #001a3d;
+      background: var(--bg);
       z-index: 998;
       display: flex; align-items: center; justify-content: center;
       opacity: 1; pointer-events: all;
-      transition: opacity 1.2s ease;
+      transition: opacity 0.5s ease;
     }
     .splash--hidden { opacity: 0; pointer-events: none; }
-    .splash__image { width: 130px; border-radius: 50%; }
+    .splash__inner {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 1.1rem;
+    }
+    .splash__word {
+      font-family: var(--cardo);
+      font-size: clamp(2.8rem, 9vw, 5.5rem);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      white-space: nowrap;
+      transform-origin: top left;
+      will-change: transform;
+    }
+    .splash__line, .splash__tag { transition: opacity 0.4s ease; }
+    .splash__line { width: 64px; height: 1px; background: var(--grey); }
+    .splash__tag {
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 0.8rem; font-weight: 400; letter-spacing: 0.06em;
+      color: var(--grey);
+    }
+    .splash--moving .splash__line, .splash--moving .splash__tag { opacity: 0; }
 
     /* ── Nav ── */
     .nav {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 0.85rem 3rem;
+      padding: 1rem 3rem;
       position: sticky;
       top: 0;
       background: var(--bg);
@@ -66,27 +88,28 @@
     }
 
     .nav__logo {
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
+      justify-self: start;
+      font-family: var(--cardo);
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      white-space: nowrap;
     }
-    .nav__logo img {
-      display: block;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
+    .nav__logo--pending { visibility: hidden; }
+    .wm-y { display: inline-block; width: auto; height: 1.15em; vertical-align: -0.194em; margin: 0 0.03em -0.41em 0; }
 
     .nav__links {
       display: flex;
+      justify-self: center;
       gap: 2.5rem;
     }
 
     .nav__links a {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Hanken Grotesk', sans-serif;
       font-size: 0.95rem;
-      font-weight: 300;
+      font-weight: 400;
       letter-spacing: 0.02em;
       text-transform: none;
       color: var(--ink);
@@ -94,32 +117,6 @@
       transition: opacity 0.2s;
     }
     .nav__links a:hover { opacity: 1; }
-
-    /* ── Hero ── */
-    .hero {
-      padding: 5rem 3rem 3rem;
-      text-align: center;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .hero h1 {
-      font-family: var(--cardo);
-      font-size: clamp(4rem, 10vw, 9rem);
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1;
-      letter-spacing: -0.01em;
-      margin-bottom: 1.2rem;
-    }
-
-    .hero p {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 300;
-      letter-spacing: 0.04em;
-      text-transform: none;
-      color: var(--grey);
-    }
 
     /* ── Full-width photo collage ── */
     .collage {
@@ -148,9 +145,9 @@
     }
 
     .statement p {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Hanken Grotesk', sans-serif;
       font-size: clamp(1rem, 1.8vw, 1.3rem);
-      font-weight: 300;
+      font-weight: 400;
       font-style: normal;
       color: var(--ink);
       line-height: 1.75;
@@ -192,9 +189,9 @@
     }
 
     .about__text p {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Hanken Grotesk', sans-serif;
       font-size: 1rem;
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.9;
       color: rgba(255,255,255,0.82);
     }
@@ -283,9 +280,9 @@
     }
 
     .events__text {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Hanken Grotesk', sans-serif;
       font-size: 0.95rem;
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.85;
       color: var(--ink);
       max-width: 560px;
@@ -322,9 +319,9 @@
     }
 
     .join__sub {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Hanken Grotesk', sans-serif;
       font-size: 0.95rem;
-      font-weight: 300;
+      font-weight: 400;
       color: var(--grey);
       margin-bottom: 2.5rem;
     }
@@ -337,8 +334,8 @@
       width: 100%; background: transparent;
       border: none; border-bottom: 1px solid var(--line);
       padding: 0.65rem 0;
-      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
-      font-weight: 300;
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 0.9rem;
+      font-weight: 400;
       color: var(--ink); outline: none;
       transition: border-color 0.2s; resize: none;
     }
@@ -352,8 +349,8 @@
       align-self: center; margin-top: 0.5rem;
       padding: 0.75rem 3rem;
       background: var(--ink); color: var(--bg);
-      font-family: 'DM Sans', sans-serif; font-size: 0.72rem;
-      font-weight: 300; letter-spacing: 0.14em;
+      font-family: 'Hanken Grotesk', sans-serif; font-size: 0.72rem;
+      font-weight: 400; letter-spacing: 0.14em;
       text-transform: uppercase;
       border: none; cursor: pointer; transition: opacity 0.2s;
     }
@@ -364,21 +361,31 @@
       padding: 2.5rem 3rem;
       border-top: 1px solid var(--line);
       display: flex; flex-direction: column; gap: 1rem;
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Hanken Grotesk', sans-serif;
       font-size: 0.82rem;
-      font-weight: 300;
+      font-weight: 400;
       color: var(--grey);
     }
     .footer__top { display: flex; justify-content: space-between; align-items: center; }
     .footer__disclaimer { font-size: 0.78rem; line-height: 1.6; }
 
+.cta { display:inline-block; font-family:"Hanken Grotesk",sans-serif; font-size:0.78rem; font-weight:400; letter-spacing:0.14em; text-transform:uppercase; padding:0.95rem 1.8rem; border:1px solid currentColor; transition: background .25s, color .25s; }
+
+    .hero1 { position: relative; height: calc(100svh - 64px); min-height: 520px; overflow: hidden; color: #f4f0e8; }
+    .hero1 img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 35%; }
+    .hero1::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,18,32,.72) 0%, rgba(10,18,32,.15) 45%, rgba(10,18,32,0) 70%); }
+    .hero1__text { position:absolute; z-index:2; left:3rem; right:3rem; bottom:3.2rem; max-width:900px; }
+    .hero1__kicker { font-family:'Hanken Grotesk',sans-serif; font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; opacity:.85; margin-bottom:1.1rem; }
+    .hero1__title { font-family:var(--cardo); font-weight:400; font-size:clamp(2.6rem,6.4vw,5.6rem); line-height:1.02; letter-spacing:-.01em; margin-bottom:2rem; }
+    .hero1 .cta:hover { background:#f4f0e8; color:var(--ink); }
+    @media (max-width:768px){ .hero1{height:calc(100svh - 110px);} .hero1__text{left:1.4rem;right:1.4rem;bottom:2rem;} }
+
     /* ── Responsive ── */
     @media (max-width: 768px) {
-      .nav { padding: 1rem 1.2rem; }
-      .nav__logo { flex-shrink: 0; font-size: 1.1rem; }
-      .nav__links { flex: 1; margin-left: 1rem; justify-content: space-evenly; }
-      .nav__links a { font-size: 0.78rem; letter-spacing: 0.01em; white-space: nowrap; }
-      .hero { padding: 3.5rem 1.5rem 2.5rem; }
+      .nav { grid-template-columns: 1fr; row-gap: 0.7rem; padding: 0.9rem 1.2rem; }
+      .nav__logo { font-size: 1.4rem; }
+      .nav__links { justify-self: stretch; justify-content: space-between; }
+      .nav__links a { font-size: 0.85rem; letter-spacing: 0.01em; white-space: nowrap; }
       .collage { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px 200px; }
       .collage__item--tall { grid-row: span 1; }
       .statement { padding: 3rem 1.5rem; }
@@ -394,11 +401,74 @@
       .footer__top { flex-direction: column; gap: 0.5rem; }
     }
   </style>
+  <style>
+    /* V7: one typeface, two main sizes */
+    :root { --head: clamp(2rem, 3.6vw, 2.9rem); --text: 1.125rem; }
+    body, p, a, input, textarea, button, .nav__links a, .splash__tag, .footer, .footer__disclaimer, .join__sub {
+      font-family: var(--cardo); font-weight: 400; letter-spacing: 0; text-transform: none; }
+    .nav__links a, .join__sub, .join__form input, .join__form textarea, .join__form button, .footer, .footer p, .footer a, .footer__disclaimer { font-size: var(--text); }
+    .cb-photo { position: relative; height: 72vh; min-height: 380px; overflow: hidden; }
+    .cb-photo > img { width: 100%; height: 100%; object-fit: cover; }
+    .cb-photo--hero { height: calc(100svh - 64px); }
+    .cb-photo--hero > img { object-position: center 40%; }
+    .cb-photo--hero::after { content: ""; position: absolute; inset: 0; background: rgba(10,18,32,.35); }
+    .cb-photo--hero h1 { position: absolute; z-index: 1; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 1.4rem; color: #f4f0e8; font-family: var(--cardo); font-weight: 400; font-size: var(--head); }
+    .cb-band { padding: 6rem 1.5rem; text-align: center; }
+    .cb-band--navy { background: var(--ink); color: #f4f0e8; }
+    .cb-col { max-width: 640px; margin: 0 auto; }
+    .cb-col h2, .join__title { font-family: var(--cardo); font-weight: 400; font-style: normal; font-size: var(--head); margin-bottom: 1.8rem; }
+    .cb-col p { font-size: var(--text); line-height: 1.75; margin-bottom: 1.1rem; }
+    .cb-logos { display: flex; justify-content: center; align-items: center; gap: 3rem; margin-top: 2.5rem; }
+    .cb-logos img { width: auto; height: 90px; object-fit: contain; }
+    @media (max-width: 768px) { .cb-photo { height: 56vh; } .cb-photo--hero { height: calc(100svh - 110px); } .cb-band { padding: 4rem 1.4rem; } .nav__links a { font-size: 1rem; } }
+  </style>
+  <style>
+    /* V9: Rhythm Zero bar + Soho House type and warmth + Carbone bands */
+    :root { --bg: #fffdf6; --blush: #ebe3dc; --ink: #001a3d; --head: clamp(1.9rem, 3.2vw, 2.6rem); --text: 1.05rem; --sans: 'Hanken Grotesk', sans-serif; }
+    body, p, a, input, textarea, button, .nav__links a, .splash__tag, .footer, .footer p, .footer a, .footer__disclaimer, .join__sub,
+    .join__form input, .join__form textarea, .join__form button { font-family: var(--sans); font-size: var(--text); font-weight: 400; }
+    .nav__logo { font-family: var(--cardo); font-size: 1.5rem; }
+    h1, h2, .cb-col h2, .join__title { font-family: var(--cardo); font-weight: 400; font-style: normal; }
+    .cb-photo--hero::after { display: none; }
+    .cb-band--blush { background: var(--blush); color: var(--ink); }
+    .cb-band--navy { background: var(--ink); color: #fffdf6; }
+    .lead { max-width: 820px; margin: 0 auto; font-size: var(--head); line-height: 1.3; }
+    .drift { overflow:hidden; border-bottom:1px solid var(--line); }
+    .drift__track { display:flex; gap:4px; width:max-content; animation: drift 70s linear infinite; }
+    .drift:hover .drift__track { animation-play-state:paused; }
+    .drift__track img { flex:none; width:auto; height:420px; }
+    @keyframes drift { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce){ .drift__track{animation:none;} .drift{overflow-x:auto;} }
+    .drift { border: 0; background: var(--blush); padding-bottom: 14px; }
+    .drift__track { gap: 14px; }
+    .drift__track img { height: 340px; }
+    @media (max-width: 768px) { .drift__track img { height: 230px; } }
+  </style>
+  <style>
+    /* lower photos: contained, not full screen */
+    .cb-photo:not(.cb-photo--hero) { height: auto; min-height: 0; max-width: 820px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+    .cb-photo:not(.cb-photo--hero) > img { height: 420px; }
+    @media (max-width: 768px) { .cb-photo:not(.cb-photo--hero) { padding: 2rem 1.4rem; } .cb-photo:not(.cb-photo--hero) > img { height: 240px; } }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  <style>
+    /* Bemelmans-style type */
+    body, p, a, input, textarea, footer, .footer p, .footer a, .footer__disclaimer, .join__sub, .join__form input, .join__form textarea,
+    h1, h2, h1.lead, .cb-col h2, .cb-col p em, .join__title, .nav__logo, .splash__word {
+      font-family: 'Newsreader', serif; font-weight: 300; font-optical-sizing: auto; }
+    body, p, .join__sub, .join__form input, .join__form textarea { font-size: 1.25rem; }
+    h1.lead { font-size: clamp(1.6rem, 2.8vw, 2.25rem); line-height: 1.35; }
+    .cb-col h2, .join__title { font-size: clamp(2.4rem, 4vw, 3.2rem); letter-spacing: -0.01em; }
+    .nav__logo { font-size: 1.7rem; }
+    .nav__links a, .join__form button, .splash__tag { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; }
+    @media (max-width: 768px) { .nav__links a { font-size: 0.68rem; letter-spacing: 0.14em; } }
+    @media (max-width: 768px) { .nav .nav__links { width: 100%; gap: 0; justify-content: space-between; } .nav .nav__links a { font-size: 0.66rem; letter-spacing: 0.12em; white-space: nowrap; } }
+  </style>
 </head>
 <body>
 
   <nav class="nav">
-    <a href="#" class="nav__logo"><img src="images/LOGO/FINALL.png" alt="Yalenoteca"></a>
+    <a href="#" class="nav__logo nav__logo--pending" id="navLogo"><img class="wm-y" src="images/LOGO/y-fork.png" alt="Y">alenoteca</a>
     <ul class="nav__links">
       <li><a href="#about">About</a></li>
       <li><a href="gallery.html">Gallery</a></li>
@@ -407,71 +477,44 @@
     </ul>
   </nav>
 
-  <!-- Hero -->
-  <header class="hero">
-    <h1>Yal<span style="color:#8a9aaa;">e</span>noteca</h1>
-    <p>A supper club &nbsp;·&nbsp; Est. 2025</p>
-  </header>
+  <section class="cb-photo cb-photo--hero">
+    <img src="images/web/carbone-and-wine-night-pics-img-9026.jpg" alt="Guests dining by candlelight">
+  </section>
 
-  <!-- Full-width photo collage -->
-  <div class="collage">
-    <div class="collage__item collage__item--tall">
-      <img src="images/strip/NEW /download-3.jpg" alt="">
-    </div>
-    <div class="collage__item">
-      <img src="images/strip/NEW /VOL 5.png" alt="">
-    </div>
-    <div class="collage__item">
-      <img src="images/strip/NEW /IMG_0641.jpeg" alt="">
-    </div>
-    <div class="collage__item">
-      <img src="images/strip/NEW /8128AAA5-8DFB-4469-B873-887A3B413A01_1_105_c.jpeg" alt="">
-    </div>
-    <div class="collage__item">
-      <img src="images/strip/NEW /IMG_7017.jpeg" alt="">
-    </div>
-  </div>
+  <section class="cb-band cb-band--blush">
+    <h1 class="lead">Our events invite members to savour the finest things in life: great food and the company of others.</h1>
+  </section>
 
-  <!-- Statement -->
-  <div class="statement">
-    <p>Our events invite members to savour the finest things in life: great food and the company of others.</p>
-  </div>
+  <section class="drift" aria-label="Photos from past dinners">
+    <div class="drift__track"><img src="images/web/strip-new-download-3.jpg" alt=""><img src="images/web/carbone-and-wine-night-pics-img-9026.jpg" alt=""><img src="images/web/strip-new-vol-5.jpg" alt=""><img src="images/web/carbone-and-wine-night-pics-img-8981.jpg" alt=""><img src="images/web/strip-new-img-0641.jpg" alt=""><img src="images/web/carbone-and-wine-night-pics-img-9899.jpg" alt=""><img src="images/web/strip-new-img-7017.jpg" alt=""><img src="images/web/carbone-and-wine-night-pics-img-1126.jpg" alt=""><img src="images/web/strip-new-download-3.jpg" alt=""><img src="images/web/carbone-and-wine-night-pics-img-9026.jpg" alt=""><img src="images/web/strip-new-vol-5.jpg" alt=""><img src="images/web/carbone-and-wine-night-pics-img-8981.jpg" alt=""><img src="images/web/strip-new-img-0641.jpg" alt=""><img src="images/web/carbone-and-wine-night-pics-img-9899.jpg" alt=""><img src="images/web/strip-new-img-7017.jpg" alt=""><img src="images/web/carbone-and-wine-night-pics-img-1126.jpg" alt=""></div>
+  </section>
 
-  <!-- About -->
-  <div class="about" id="about">
-    <div class="about__image">
-      <img src="images/the idea/IMG_1126.jpg" alt="">
-    </div>
-    <div class="about__text">
-      <h3 class="about__title">The Idea</h3>
+  <section class="cb-band cb-band--navy" id="about">
+    <div class="cb-col">
+      <h2>The Idea</h2>
       <p>The name comes from <em>enoteca</em>, an Italian word associated with tasting, gathering, and conversation. Yalenoteca brings that idea to Yale through intimate dinners centered around good food and good company.</p>
       <p>It started from the idea that some of the best ways to meet people are the simplest ones — sitting down for a meal, being introduced to friends of friends, and spending time together outside of the usual campus setting.</p>
       <p>The goal is to bring different parts of the Yale community together in a setting that feels intimate and social.</p>
     </div>
-  </div>
+  </section>
 
-  <!-- Quote -->
+  <section class="cb-photo"><img src="images/web/the-idea-img-1126.jpg" alt=""></section>
 
-  <!-- Events -->
-  <main>
-    <section class="dinners">
-      <article class="dinner">
-        <div class="events__inner">
-          <div class="events__left">
-            <h2 class="dinner__title">Events</h2>
-            <p class="events__text">We've hosted events across Yale's campus — from grilling with the Yale Swim &amp; Dive team, to cultural dinners with the South Slavic Society, to gatherings with groups like the Yale Student Investment Group. Through these collaborations, we engage with different parts of campus and connect with the broader Yale community through food and conversation.</p>
-          </div>
-          <div class="events__logos">
-            <img src="images/evenyts/images.png" alt="Partner logo">
-            <img src="images/evenyts/ysig+logo.webp" alt="YSIG logo">
-          </div>
-        </div>
-      </article>
-    </section>
-  </main>
+  <section class="cb-band cb-band--blush">
+    <div class="cb-col">
+      <h2>Events</h2>
+      <p>We've hosted events across Yale's campus — from grilling with the Yale Swim &amp; Dive team, to cultural dinners with the South Slavic Society, to gatherings with groups like the Yale Student Investment Group. Through these collaborations, we engage with different parts of campus and connect with the broader Yale community through food and conversation.</p>
+      <div class="cb-logos">
+        <img src="images/evenyts/images.png" alt="Partner logo">
+        <img src="images/evenyts/ysig+logo.webp" alt="YSIG logo">
+      </div>
+    </div>
+  </section>
+
+  <section class="cb-photo"><img src="images/web/strip-new-img-0641.jpg" alt=""></section>
 
   <!-- Join -->
-  <section class="join">
+  <section class="join" id="join">
     <div class="join__inner">
       <h2 class="join__title">Join the Table</h2>
       <p class="join__sub">Interested in attending a future dinner? We'd love to hear from you.</p>
@@ -495,7 +538,11 @@
   </footer>
 
   <div id="splash" class="splash">
-    <img class="splash__image" src="images/LOGO/FINALL.png" alt="">
+    <div class="splash__inner">
+      <span class="splash__word" id="splashWord"><img class="wm-y" src="images/LOGO/y-fork.png" alt="Y">alenoteca</span>
+      <span class="splash__line"></span>
+      <span class="splash__tag">A supper club &nbsp;·&nbsp; Est. 2025</span>
+    </div>
   </div>
 
   <script src="script.js"></script>

@@ -8,7 +8,7 @@
 
 :root {
   --bg: #f4f0e8;
-  --ink: #1a2e4a;
+  --ink: #1f2a3d;
   --grey: #8a9aaa;
   --line: #e0dbd1;
   --font: 'Lora', Georgia, serif;
@@ -258,7 +258,7 @@ ul { list-style: none; }
 }
 
 /* Site type and colours */
-:root { --bg: #fffdf6; --ink: #001a3d; --font: 'Newsreader', serif; --serif: 'Newsreader', serif; --cardo: 'Newsreader', serif; }
+:root { --bg: #fffdf6; --ink: #1f2a3d; --font: 'Newsreader', serif; --serif: 'Newsreader', serif; --cardo: 'Newsreader', serif; }
 body, body p, body h1, body h2, body h3, body span, body li, body a, .gallery-quote p, .gallery-footer p { font-family: 'Newsreader', serif; font-weight: 300; }
 .gallery-quote p { font-size: 1.5rem; }
 .nav__logo { font-size: 1.7rem; }

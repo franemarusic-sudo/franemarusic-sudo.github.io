@@ -117,6 +117,8 @@
         max-width: 120px;
       }
     }
+    .partner-card__logo.partner-card__logo--wide { height: 64px; max-width: 170px; }
+    @media (max-width: 768px) { .partner-card__logo.partner-card__logo--wide { height: 56px; max-width: 160px; } }
   </style>
   <style>@media (max-width: 768px) { .nav .nav__links { width: 100%; gap: 0; justify-content: space-between; } .nav .nav__links a { font-size: 0.66rem; letter-spacing: 0.12em; white-space: nowrap; } }</style>
 </head>
@@ -139,8 +141,8 @@
 
   <div class="partners-grid">
     <a class="partner-card" href="https://www.carbonefinefood.com/" target="_blank" rel="noopener">
-      <img class="partner-card__logo" src="images/partners/carbone.avif" alt="Carbone">
-      <span class="partner-card__name">Carbone</span>
+      <img class="partner-card__logo partner-card__logo--wide" src="images/partners/carbone-fine-food.png" alt="Carbone Fine Food">
+      <span class="partner-card__name">Carbone Fine Food</span>
     </a>
     <a class="partner-card" href="https://www.mygabrielglas.com/" target="_blank" rel="noopener">
       <img class="partner-card__logo" src="images/partners/gabriel-glas.png" alt="Gabriel Glas">
